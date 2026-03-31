@@ -59,9 +59,9 @@ const createCustomIcon = (isSelected: boolean) => {
     html: `
       <div class="flex items-center justify-center w-10 h-10 cursor-pointer">
         <div class="relative flex items-center justify-center pointer-events-none">
-          <div class="absolute w-10 h-10 bg-blue-500/10 rounded-full ${isSelected ? 'scale-150 bg-blue-500/20' : 'scale-0'} transition-transform duration-500"></div>
-          <div class="absolute w-8 h-8 bg-blue-500/20 rounded-full ${isSelected ? 'selected-marker-pulse' : ''}"></div>
-          <div class="relative w-5 h-5 bg-blue-600 border-2 border-white rounded-full shadow-[0_4px_12px_rgba(0,0,0,0.2)] transition-all duration-300 ${isSelected ? 'scale-125 bg-slate-900' : ''}"></div>
+          <div class="absolute w-10 h-10 bg-slate-900/10 rounded-full ${isSelected ? 'scale-150 bg-slate-900/20' : 'scale-0'} transition-transform duration-500"></div>
+          <div class="absolute w-8 h-8 bg-slate-900/20 rounded-full ${isSelected ? 'selected-marker-pulse' : ''}"></div>
+          <div class="relative w-5 h-5 bg-slate-600 border-2 border-white rounded-full shadow-[0_4px_12px_rgba(0,0,0,0.2)] transition-all duration-300 ${isSelected ? 'scale-125 bg-slate-900' : ''}"></div>
         </div>
       </div>
     `,
