@@ -6,7 +6,7 @@ import { Job, matchJobs, UserProfile } from './services/geminiService';
 import { MOCK_JOBS } from './mockData';
 import Map from './components/Map';
 import JobCard from './components/JobCard';
-import { Search, MapPin, Briefcase, User as UserIcon, LogIn, Sparkles, Filter, X, DollarSign, ChevronRight, Languages } from 'lucide-react';
+import { Search, MapPin, Briefcase, User as UserIcon, LogIn, Sparkles, Filter, X, DollarSign, ChevronRight, Languages, Calendar } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from './lib/utils';
 import { translations, Language } from './translations';
@@ -19,6 +19,12 @@ export default function App() {
   const [isMatching, setIsMatching] = useState(false);
   const [matchedJobIds, setMatchedJobIds] = useState<string[]>([]);
   const [showProfile, setShowProfile] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
+  const [filters, setFilters] = useState({
+    type: [] as string[],
+    minSalary: 0,
+    location: ''
+  });
   const [language, setLanguage] = useState<Language>('en');
   const t = translations[language];
   const [userProfile, setUserProfile] = useState<UserProfile>({
@@ -69,6 +75,22 @@ export default function App() {
         j.category.toLowerCase().includes(searchQuery.toLowerCase())
       );
     }
+    if (filters.type.length > 0) {
+      list = list.filter(j => filters.type.includes(j.type));
+    }
+    if (filters.minSalary > 0) {
+      list = list.filter(j => {
+        const salaryMatch = j.salary.match(/\$(\d+),?(\d+)?/);
+        if (salaryMatch) {
+          const val = parseInt(salaryMatch[1] + (salaryMatch[2] || ''));
+          return val >= filters.minSalary;
+        }
+        return true;
+      });
+    }
+    if (filters.location) {
+      list = list.filter(j => j.location.address.includes(filters.location));
+    }
     if (matchedJobIds.length > 0) {
       list = [...list].sort((a, b) => {
         const aIndex = matchedJobIds.indexOf(a.id);
@@ -80,7 +102,7 @@ export default function App() {
       });
     }
     return list;
-  }, [jobs, searchQuery, matchedJobIds]);
+  }, [jobs, searchQuery, matchedJobIds, filters]);
 
   const mapCenter = useMemo(() => {
     // If a job is selected, we offset the center slightly to the right 
@@ -93,10 +115,10 @@ export default function App() {
   }, [selectedJob, filteredJobs]);
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-slate-50 text-slate-900">
+    <div className="flex flex-col lg:flex-row h-screen w-full overflow-hidden bg-slate-50 text-slate-900">
       {/* Sidebar */}
-      <div className="w-[420px] flex flex-col border-r border-slate-200 bg-white/90 backdrop-blur-xl z-10 shadow-xl">
-        <header className="p-8 space-y-8">
+      <div className="w-full lg:w-[420px] h-[50vh] lg:h-full flex flex-col border-b lg:border-b-0 lg:border-r border-slate-200 bg-white/90 backdrop-blur-xl z-10 shadow-xl">
+        <header className="p-4 lg:p-8 space-y-4 lg:space-y-8">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center shadow-[0_8px_20px_rgba(59,130,246,0.3)] rotate-3">
@@ -164,10 +186,96 @@ export default function App() {
                 <Sparkles className={cn("w-4 h-4", isMatching && "animate-spin")} />
                 <span className="relative z-10">{isMatching ? t.aiMatching : matchedJobIds.length > 0 ? t.refreshMatch : t.findMatch}</span>
               </button>
-              <button className="p-3.5 bg-slate-100 text-slate-500 rounded-2xl hover:bg-slate-200 hover:text-slate-700 transition-all border border-slate-200">
+              <button 
+                onClick={() => setShowFilters(!showFilters)}
+                className={cn(
+                  "p-3.5 rounded-2xl transition-all border",
+                  showFilters 
+                    ? "bg-blue-600 text-white border-blue-600 shadow-lg shadow-blue-200" 
+                    : "bg-slate-100 text-slate-500 border-slate-200 hover:bg-slate-200 hover:text-slate-700"
+                )}
+              >
                 <Filter className="w-5 h-5" />
               </button>
             </div>
+
+            <AnimatePresence>
+              {showFilters && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  className="overflow-hidden"
+                >
+                  <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-5">
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{language === 'en' ? 'Job Type' : 'ប្រភេទការងារ'}</label>
+                      <div className="flex flex-wrap gap-2">
+                        {['Full Time', 'Part Time', 'Contract'].map((type) => {
+                          const isSelected = filters.type.includes(type);
+                          return (
+                            <button
+                              key={type}
+                              onClick={() => setFilters(prev => ({
+                                ...prev,
+                                type: isSelected ? prev.type.filter(t => t !== type) : [...prev.type, type]
+                              }))}
+                              className={cn(
+                                "px-3 py-1.5 rounded-lg text-[10px] font-bold transition-all border",
+                                isSelected 
+                                  ? "bg-blue-600 text-white border-blue-600" 
+                                  : "bg-white text-slate-500 border-slate-200 hover:border-blue-300"
+                              )}
+                            >
+                              {language === 'en' ? type : (type === 'Full Time' ? 'ពេញម៉ោង' : type === 'Part Time' ? 'ក្រៅម៉ោង' : 'កិច្ចសន្យា')}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{language === 'en' ? 'Min Salary ($)' : 'ប្រាក់បៀវត្សរ៍អប្បបរមា ($)'}</label>
+                      <input 
+                        type="range"
+                        min="0"
+                        max="5000"
+                        step="100"
+                        value={filters.minSalary}
+                        onChange={(e) => setFilters(prev => ({ ...prev, minSalary: parseInt(e.target.value) }))}
+                        className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                      />
+                      <div className="flex justify-between text-[10px] font-bold text-slate-500">
+                        <span>$0</span>
+                        <span className="text-blue-600">${filters.minSalary}</span>
+                        <span>$5000+</span>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{language === 'en' ? 'Location' : 'ទីតាំង'}</label>
+                      <select 
+                        value={filters.location}
+                        onChange={(e) => setFilters(prev => ({ ...prev, location: e.target.value }))}
+                        className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium focus:ring-0 focus:border-blue-500 outline-none"
+                      >
+                        <option value="">{language === 'en' ? 'All Locations' : 'គ្រប់ទីតាំង'}</option>
+                        <option value="Phnom Penh">Phnom Penh</option>
+                        <option value="Siem Reap">Siem Reap</option>
+                        <option value="Battambang">Battambang</option>
+                      </select>
+                    </div>
+
+                    <button 
+                      onClick={() => setFilters({ type: [], minSalary: 0, location: '' })}
+                      className="w-full py-2 text-[10px] font-bold text-red-500 hover:bg-red-50 rounded-xl transition-all uppercase tracking-widest"
+                    >
+                      {language === 'en' ? 'Reset Filters' : 'កំណត់ឡើងវិញ'}
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </header>
 
@@ -205,49 +313,6 @@ export default function App() {
             </div>
           )}
         </div>
-
-        <div className="p-6 border-t border-slate-100 flex flex-col items-center gap-4 bg-white/50">
-          <div className="flex items-center gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-            <Languages className="w-3.5 h-3.5" />
-            <span>{language === 'en' ? 'Language' : 'ភាសា'}</span>
-          </div>
-          
-          <div className="relative flex p-1 bg-slate-100 rounded-xl w-full max-w-[200px] border border-slate-200/50">
-            <button
-              onClick={() => setLanguage('en')}
-              className={cn(
-                "relative z-10 flex-1 py-2 text-[10px] font-black transition-all duration-300 rounded-lg uppercase tracking-tighter",
-                language === 'en' ? "text-blue-600" : "text-slate-400 hover:text-slate-500"
-              )}
-            >
-              {language === 'en' && (
-                <motion.div
-                  layoutId="activeLang"
-                  className="absolute inset-0 bg-white rounded-lg shadow-[0_2px_8px_rgba(0,0,0,0.05)] border border-slate-200/50"
-                  transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
-                />
-              )}
-              <span className="relative z-20">English</span>
-            </button>
-            
-            <button
-              onClick={() => setLanguage('km')}
-              className={cn(
-                "relative z-10 flex-1 py-2 text-[10px] font-black transition-all duration-300 rounded-lg uppercase tracking-tighter",
-                language === 'km' ? "text-blue-600" : "text-slate-400 hover:text-slate-500"
-              )}
-            >
-              {language === 'km' && (
-                <motion.div
-                  layoutId="activeLang"
-                  className="absolute inset-0 bg-white rounded-lg shadow-[0_2px_8px_rgba(0,0,0,0.05)] border border-slate-200/50"
-                  transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
-                />
-              )}
-              <span className="relative z-20">ភាសាខ្មែរ</span>
-            </button>
-          </div>
-        </div>
       </div>
 
       {/* Main Content */}
@@ -259,13 +324,61 @@ export default function App() {
           center={mapCenter}
         />
 
-        {/* Floating Stats or Controls could go here */}
+        {/* Floating Stats or Controls */}
         <div className="absolute top-8 left-8 z-20 flex gap-3">
           <div className="glass px-4 py-2 rounded-full flex items-center gap-2 text-xs font-bold border-slate-200 shadow-sm">
             <div className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.4)]" />
             <span className="text-slate-700">{t.liveMarket}</span>
           </div>
         </div>
+
+        {/* Language Slider - Top Right */}
+        <AnimatePresence>
+          {!selectedJob && (
+            <motion.div 
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="absolute top-8 right-8 z-20"
+            >
+              <div className="relative flex p-0.5 bg-white/90 backdrop-blur-md rounded-full w-[100px] border border-slate-200 shadow-sm overflow-hidden">
+                <button
+                  onClick={() => setLanguage('en')}
+                  className={cn(
+                    "relative z-10 flex-1 py-1 text-[9px] font-bold transition-all duration-300 rounded-full uppercase tracking-tighter",
+                    language === 'en' ? "text-blue-600" : "text-slate-400 hover:text-slate-500"
+                  )}
+                >
+                  {language === 'en' && (
+                    <motion.div
+                      layoutId="activeLang"
+                      className="absolute inset-0 bg-white rounded-full shadow-sm border border-slate-100"
+                      transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
+                    />
+                  )}
+                  <span className="relative z-20">EN</span>
+                </button>
+                
+                <button
+                  onClick={() => setLanguage('km')}
+                  className={cn(
+                    "relative z-10 flex-1 py-1 text-[9px] font-bold transition-all duration-300 rounded-full uppercase tracking-tighter",
+                    language === 'km' ? "text-blue-600" : "text-slate-400 hover:text-slate-500"
+                  )}
+                >
+                  {language === 'km' && (
+                    <motion.div
+                      layoutId="activeLang"
+                      className="absolute inset-0 bg-white rounded-full shadow-sm border border-slate-100"
+                      transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
+                    />
+                  )}
+                  <span className="relative z-20">ខ្មែរ</span>
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Job Detail Overlay */}
         <AnimatePresence>
@@ -275,70 +388,75 @@ export default function App() {
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: '100%', opacity: 0 }}
               transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-              className="absolute right-8 top-8 bottom-8 w-[480px] glass rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] z-20 flex flex-col overflow-hidden border-white/40"
+              className="fixed inset-0 lg:absolute lg:inset-auto lg:right-8 lg:top-8 lg:bottom-8 lg:w-[480px] glass lg:rounded-[2.5rem] rounded-none shadow-[0_20px_50px_rgba(0,0,0,0.1)] z-50 lg:z-20 flex flex-col overflow-hidden border-white/40"
             >
-              <div className="p-8 pb-6 relative bg-slate-50/50 border-b border-slate-100">
+              <div className="p-6 lg:p-8 pb-4 lg:pb-6 relative bg-slate-50/50 border-b border-slate-100">
                 <button 
                   onClick={() => setSelectedJob(null)}
-                  className="absolute right-6 top-6 p-2.5 bg-white hover:bg-slate-100 rounded-xl transition-all border border-slate-200 shadow-sm"
+                  className="absolute right-4 lg:right-6 top-4 lg:top-6 p-2 lg:p-2.5 bg-white hover:bg-slate-100 rounded-xl transition-all border border-slate-200 shadow-sm"
                 >
                   <X className="w-4 h-4 text-slate-500" />
                 </button>
                 
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl flex items-center justify-center shadow-[0_8px_20px_rgba(59,130,246,0.2)] shrink-0">
-                    <Briefcase className="w-6 h-6 text-white" />
+                <div className="flex items-center gap-3 lg:gap-4">
+                  <div className="w-10 h-10 lg:w-12 lg:h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl flex items-center justify-center shadow-[0_8px_20px_rgba(59,130,246,0.2)] shrink-0">
+                    <Briefcase className="w-5 h-5 lg:w-6 lg:h-6 text-white" />
                   </div>
                   <div className="pr-10">
-                    <h2 className="text-xl font-bold text-slate-900 leading-tight tracking-tight">{selectedJob.title}</h2>
-                    <p className="text-base text-blue-600 font-medium mt-0.5">{selectedJob.company}</p>
+                    <h2 className="text-lg lg:text-xl font-bold text-slate-900 leading-tight tracking-tight">{selectedJob.title}</h2>
+                    <p className="text-sm lg:text-base text-blue-600 font-medium mt-0.5">{selectedJob.company}</p>
                   </div>
                 </div>
               </div>
 
-              <div className="p-8 pt-6 space-y-6">
-                <div className="flex gap-6">
-                  <div className="flex items-center gap-1.5 text-slate-500 text-sm font-medium">
-                    <MapPin className="w-4 h-4 text-blue-500" />
+              <div className="p-6 lg:p-8 pt-4 lg:pt-6 space-y-4 lg:space-y-6">
+                <div className="flex flex-wrap gap-4 lg:gap-6">
+                  <div className="flex items-center gap-1.5 text-slate-500 text-xs lg:text-sm font-medium">
+                    <MapPin className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-blue-500" />
                     {selectedJob.location.address}
                   </div>
-                  <div className="flex items-center gap-1.5 text-slate-500 text-sm font-medium">
-                    <DollarSign className="w-4 h-4 text-green-600" />
+                  <div className="flex items-center gap-1.5 text-slate-500 text-xs lg:text-sm font-medium">
+                    <DollarSign className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-green-600" />
                     {selectedJob.salary}
+                  </div>
+                  <div className="flex items-center gap-1.5 text-slate-500 text-xs lg:text-sm font-medium">
+                    <Calendar className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-blue-400" />
+                    <span className="text-slate-400 font-bold uppercase tracking-tighter mr-1">{t.deadline}:</span>
+                    {selectedJob.deadline}
                   </div>
                 </div>
               </div>
 
-              <div className="flex-1 overflow-y-auto px-8 space-y-8 custom-scrollbar">
+              <div className="flex-1 overflow-y-auto px-6 lg:px-8 space-y-6 lg:space-y-8 custom-scrollbar">
                 <section>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-1 h-4 bg-blue-500 rounded-full" />
-                    <h3 className="text-xs font-bold text-slate-400 uppercase tracking-[0.2em]">{t.theMission}</h3>
+                  <div className="flex items-center gap-3 mb-3 lg:mb-4">
+                    <div className="w-1 h-3 lg:h-4 bg-blue-500 rounded-full" />
+                    <h3 className="text-[10px] lg:text-xs font-bold text-slate-400 uppercase tracking-[0.2em]">{t.theMission}</h3>
                   </div>
-                  <p className="text-slate-600 leading-relaxed text-lg font-normal">{selectedJob.description}</p>
+                  <p className="text-slate-600 leading-relaxed text-base lg:text-lg font-normal">{selectedJob.description}</p>
                 </section>
 
                 <section>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-1 h-4 bg-blue-500 rounded-full" />
-                    <h3 className="text-xs font-bold text-slate-400 uppercase tracking-[0.2em]">{t.requiredArsenal}</h3>
+                  <div className="flex items-center gap-3 mb-3 lg:mb-4">
+                    <div className="w-1 h-3 lg:h-4 bg-blue-500 rounded-full" />
+                    <h3 className="text-[10px] lg:text-xs font-bold text-slate-400 uppercase tracking-[0.2em]">{t.requiredArsenal}</h3>
                   </div>
-                  <div className="flex flex-wrap gap-2.5">
+                  <div className="flex flex-wrap gap-2 lg:gap-2.5">
                     {selectedJob.skills.map(skill => (
-                      <span key={skill} className="px-4 py-2 bg-slate-100 text-slate-700 rounded-xl text-sm font-medium border border-slate-200 hover:border-blue-500/50 transition-colors">
+                      <span key={skill} className="px-3 lg:px-4 py-1.5 lg:py-2 bg-slate-100 text-slate-700 rounded-xl text-xs lg:text-sm font-medium border border-slate-200 hover:border-blue-500/50 transition-colors">
                         {skill}
                       </span>
                     ))}
                   </div>
                 </section>
 
-                <div className="h-10" /> {/* Spacer */}
+                <div className="h-6 lg:h-10" /> {/* Spacer */}
               </div>
 
-              <div className="p-8 pt-0">
-                <button className="w-full py-5 bg-blue-600 text-white rounded-2xl font-bold text-xl hover:bg-blue-500 transition-all shadow-[0_15px_30px_rgba(59,130,246,0.2)] active:scale-[0.98] flex items-center justify-center gap-3">
+              <div className="p-6 lg:p-8 pt-0">
+                <button className="w-full py-3.5 lg:py-4 bg-blue-600 text-white rounded-2xl font-bold text-base lg:text-lg hover:bg-blue-500 transition-all shadow-[0_15px_30px_rgba(59,130,246,0.2)] active:scale-[0.98] flex items-center justify-center gap-3">
                   {t.initiateApplication}
-                  <ChevronRight className="w-6 h-6" />
+                  <ChevronRight className="w-5 h-5 lg:w-6 lg:h-6" />
                 </button>
               </div>
             </motion.div>

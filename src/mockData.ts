@@ -1,4 +1,6 @@
-export const MOCK_JOBS = [
+import { Job } from "./services/geminiService";
+
+export const MOCK_JOBS: Job[] = [
   {
     id: "1",
     title: "Senior Frontend Developer",
@@ -7,7 +9,9 @@ export const MOCK_JOBS = [
     salary: "$1,500 - $2,500",
     location: { lat: 13.3633, lng: 103.8564, address: "Siem Reap, Cambodia" },
     category: "Engineering",
-    skills: ["React", "TypeScript", "Tailwind CSS"]
+    skills: ["React", "TypeScript", "Tailwind CSS"],
+    type: "Full Time",
+    deadline: "2026-05-15"
   },
   {
     id: "2",
@@ -17,7 +21,9 @@ export const MOCK_JOBS = [
     salary: "$1,200 - $1,800",
     location: { lat: 13.3671, lng: 103.8448, address: "Siem Reap, Cambodia" },
     category: "Hospitality",
-    skills: ["Management", "Customer Service", "English"]
+    skills: ["Management", "Customer Service", "English"],
+    type: "Full Time",
+    deadline: "2026-04-30"
   },
   {
     id: "3",
@@ -27,7 +33,9 @@ export const MOCK_JOBS = [
     salary: "$3,000 - $4,500",
     location: { lat: 11.5564, lng: 104.9282, address: "Phnom Penh, Cambodia" },
     category: "Engineering",
-    skills: ["Node.js", "AWS", "System Design"]
+    skills: ["Node.js", "AWS", "System Design"],
+    type: "Contract",
+    deadline: "2026-06-01"
   },
   {
     id: "4",
@@ -37,7 +45,9 @@ export const MOCK_JOBS = [
     salary: "$800 - $1,200",
     location: { lat: 13.3500, lng: 103.8600, address: "Siem Reap, Cambodia" },
     category: "Tourism",
-    skills: ["Logistics", "Communication", "Khmer"]
+    skills: ["Logistics", "Communication", "Khmer"],
+    type: "Part Time",
+    deadline: "2026-04-20"
   },
   {
     id: "5",
@@ -47,7 +57,9 @@ export const MOCK_JOBS = [
     salary: "$1,000 - $1,500",
     location: { lat: 11.5621, lng: 104.9151, address: "Phnom Penh, Cambodia" },
     category: "Marketing",
-    skills: ["Social Media", "SEO", "Content Creation"]
+    skills: ["Social Media", "SEO", "Content Creation"],
+    type: "Full Time",
+    deadline: "2026-05-20"
   },
   {
     id: "6",
@@ -57,7 +69,9 @@ export const MOCK_JOBS = [
     salary: "$1,200 - $2,000",
     location: { lat: 13.0957, lng: 103.2022, address: "Battambang, Cambodia" },
     category: "Agriculture",
-    skills: ["Sustainability", "Agronomy", "Research"]
+    skills: ["Sustainability", "Agronomy", "Research"],
+    type: "Contract",
+    deadline: "2026-06-15"
   },
   {
     id: "7",
@@ -67,7 +81,9 @@ export const MOCK_JOBS = [
     salary: "$1,000 - $2,000",
     location: { lat: 13.365, lng: 103.855, address: "Siem Reap, Cambodia" },
     category: "Engineering",
-    skills: ["Khmer", "English", "Communication"]
+    skills: ["Khmer", "English", "Communication"],
+    type: "Full Time",
+    deadline: "2026-05-10"
   },
   {
     id: "8",
@@ -77,7 +93,9 @@ export const MOCK_JOBS = [
     salary: "$1,500 - $3,000",
     location: { lat: 11.55, lng: 104.92, address: "Phnom Penh, Cambodia" },
     category: "Engineering",
-    skills: ["Khmer", "English", "Teamwork"]
+    skills: ["Khmer", "English", "Teamwork"],
+    type: "Full Time",
+    deadline: "2026-05-25"
   },
   {
     id: "9",
@@ -87,7 +105,9 @@ export const MOCK_JOBS = [
     salary: "$800 - $1,500",
     location: { lat: 13.37, lng: 103.87, address: "Siem Reap, Cambodia" },
     category: "Hospitality",
-    skills: ["Khmer", "English"]
+    skills: ["Khmer", "English"],
+    type: "Full Time",
+    deadline: "2026-04-15"
   },
   {
     id: "10",
@@ -97,7 +117,9 @@ export const MOCK_JOBS = [
     salary: "$600 - $1,200",
     location: { lat: 13.35, lng: 103.84, address: "Siem Reap, Cambodia" },
     category: "Tourism",
-    skills: ["Khmer", "English", "Communication"]
+    skills: ["Khmer", "English", "Communication"],
+    type: "Part Time",
+    deadline: "2026-05-05"
   },
   {
     id: "11",
@@ -107,7 +129,9 @@ export const MOCK_JOBS = [
     salary: "$1,200 - $2,500",
     location: { lat: 11.56, lng: 104.91, address: "Phnom Penh, Cambodia" },
     category: "Education",
-    skills: ["Khmer", "English"]
+    skills: ["Khmer", "English"],
+    type: "Full Time",
+    deadline: "2026-05-12"
   },
   {
     id: "12",
@@ -117,7 +141,9 @@ export const MOCK_JOBS = [
     salary: "$700 - $1,400",
     location: { lat: 11.54, lng: 104.93, address: "Phnom Penh, Cambodia" },
     category: "Healthcare",
-    skills: ["Khmer", "English", "Teamwork"]
+    skills: ["Khmer", "English", "Teamwork"],
+    type: "Full Time",
+    deadline: "2026-05-18"
   },
   {
     id: "13",
@@ -127,7 +153,9 @@ export const MOCK_JOBS = [
     salary: "$900 - $1,800",
     location: { lat: 13.36, lng: 103.86, address: "Siem Reap, Cambodia" },
     category: "Sales",
-    skills: ["Khmer", "English"]
+    skills: ["Khmer", "English"],
+    type: "Full Time",
+    deadline: "2026-05-22"
   },
   {
     id: "14",
@@ -137,7 +165,9 @@ export const MOCK_JOBS = [
     salary: "$1,100 - $2,200",
     location: { lat: 11.57, lng: 104.90, address: "Phnom Penh, Cambodia" },
     category: "Engineering",
-    skills: ["Khmer", "English", "Communication"]
+    skills: ["Khmer", "English", "Communication"],
+    type: "Full Time",
+    deadline: "2026-05-28"
   },
   {
     id: "15",
@@ -147,7 +177,9 @@ export const MOCK_JOBS = [
     salary: "$500 - $1,000",
     location: { lat: 13.38, lng: 103.85, address: "Siem Reap, Cambodia" },
     category: "Hospitality",
-    skills: ["Khmer", "English"]
+    skills: ["Khmer", "English"],
+    type: "Part Time",
+    deadline: "2026-05-18"
   },
   {
     id: "16",
@@ -157,7 +189,9 @@ export const MOCK_JOBS = [
     salary: "$400 - $800",
     location: { lat: 13.34, lng: 103.88, address: "Siem Reap, Cambodia" },
     category: "Tourism",
-    skills: ["Khmer", "English", "Communication"]
+    skills: ["Khmer", "English", "Communication"],
+    type: "Part Time",
+    deadline: "2026-04-25"
   },
   {
     id: "17",
@@ -167,7 +201,9 @@ export const MOCK_JOBS = [
     salary: "$1,000 - $2,000",
     location: { lat: 11.53, lng: 104.94, address: "Phnom Penh, Cambodia" },
     category: "Education",
-    skills: ["Khmer", "English"]
+    skills: ["Khmer", "English"],
+    type: "Full Time",
+    deadline: "2026-05-30"
   },
   {
     id: "18",
@@ -177,7 +213,9 @@ export const MOCK_JOBS = [
     salary: "$2,000 - $4,000",
     location: { lat: 11.58, lng: 104.91, address: "Phnom Penh, Cambodia" },
     category: "Healthcare",
-    skills: ["Khmer", "English", "Teamwork"]
+    skills: ["Khmer", "English", "Teamwork"],
+    type: "Full Time",
+    deadline: "2026-06-10"
   },
   {
     id: "19",
@@ -187,7 +225,9 @@ export const MOCK_JOBS = [
     salary: "$600 - $1,200",
     location: { lat: 13.36, lng: 103.86, address: "Siem Reap, Cambodia" },
     category: "Sales",
-    skills: ["Khmer", "English"]
+    skills: ["Khmer", "English"],
+    type: "Full Time",
+    deadline: "2026-05-15"
   },
   {
     id: "20",
@@ -197,7 +237,9 @@ export const MOCK_JOBS = [
     salary: "$1,800 - $3,500",
     location: { lat: 11.55, lng: 104.92, address: "Phnom Penh, Cambodia" },
     category: "Engineering",
-    skills: ["Khmer", "English", "Communication"]
+    skills: ["Khmer", "English", "Communication"],
+    type: "Full Time",
+    deadline: "2026-06-20"
   },
   // ... (I'll add more in a similar fashion to reach 100)
   ...Array.from({ length: 80 }).map((_, i) => {
@@ -219,6 +261,8 @@ export const MOCK_JOBS = [
     const title = titles[category][Math.floor(Math.random() * titles[category].length)];
     const companies = ["Cambodia Growth", "Lotus Group", "Mekong Star", "Angkor Horizon", "Khmer Innovation", "Phnom Penh Hub"];
     const company = companies[Math.floor(Math.random() * companies.length)] + " " + (i + 21);
+    const types: ('Full Time' | 'Part Time' | 'Contract')[] = ['Full Time', 'Part Time', 'Contract'];
+    const type = types[Math.floor(Math.random() * types.length)];
     
     return {
       id,
@@ -228,7 +272,9 @@ export const MOCK_JOBS = [
       salary: `$${500 + Math.floor(Math.random() * 2500)} - $${1000 + Math.floor(Math.random() * 3500)}`,
       location: { lat, lng, address: `${city}, Cambodia` },
       category,
-      skills: ["Khmer", "English", "Communication", "Teamwork"].slice(0, 2 + Math.floor(Math.random() * 3))
+      skills: ["Khmer", "English", "Communication", "Teamwork"].slice(0, 2 + Math.floor(Math.random() * 3)),
+      type,
+      deadline: `2026-0${4 + Math.floor(Math.random() * 5)}-${10 + Math.floor(Math.random() * 18)}`
     };
   })
 ];

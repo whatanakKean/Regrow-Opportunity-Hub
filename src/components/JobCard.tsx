@@ -1,6 +1,6 @@
 import { Job } from '../services/geminiService';
 import { cn } from '../lib/utils';
-import { Briefcase, MapPin, DollarSign, ChevronRight, Sparkles } from 'lucide-react';
+import { Briefcase, MapPin, DollarSign, ChevronRight, Sparkles, Calendar } from 'lucide-react';
 import { motion } from 'motion/react';
 
 interface JobCardProps {
@@ -56,6 +56,11 @@ export default function JobCard({ job, isSelected, onClick, matchRank, t }: JobC
         <div className="flex items-center text-xs text-slate-500">
           <DollarSign className="w-3.5 h-3.5 mr-1.5 text-green-600/70" />
           {job.salary}
+        </div>
+        <div className="flex items-center text-[10px] text-slate-400 col-span-2 mt-1">
+          <Calendar className="w-3 h-3 mr-1.5 text-blue-400" />
+          <span className="font-medium uppercase tracking-wider">{t.deadline}:</span>
+          <span className="ml-1.5 font-bold text-slate-600">{job.deadline}</span>
         </div>
       </div>
 

@@ -1,20 +1,39 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# ReGrow Opportunity Hub
 
-# Run and deploy your AI Studio app
+ReGrow is a modern, AI-powered job matching platform designed specifically for the Cambodian market. It connects talented individuals with meaningful missions in sectors like Engineering, Hospitality, Tourism, and more.
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/896dd063-c9af-4e92-9a85-12945ca43ea4
+- **AI-Powered Matching:** Connect your profile skills and bio with the most relevant job opportunities using Gemini AI.
+- **Interactive Map:** Visualize job locations across Cambodia (Phnom Penh, Siem Reap, Battambang) with a vibrant, detailed map.
+- **Bilingual Support:** Full support for both English and Khmer (ខ្មែរ) languages.
+- **Advanced Filtering:** Filter jobs by category, type (Full Time, Part Time, Contract), salary range, and location.
+- **Responsive Design:** Optimized for both desktop and mobile devices.
+- **Real-time Updates:** Live market data and instant search results.
 
-## Run Locally
+## Tech Stack
 
-**Prerequisites:**  Node.js
+- **Frontend:** React 19, Vite, TypeScript
+- **Styling:** Tailwind CSS
+- **Animations:** Framer Motion
+- **Icons:** Lucide React
+- **Map:** React Leaflet with CartoDB Voyager tiles
+- **AI:** Google Gemini API (@google/genai)
+- **Backend:** Firebase (Authentication & Firestore)
 
+## Getting Started
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+1. **Login:** Use your Google account to sign in.
+2. **Configure Profile:** Set up your skills and professional bio in the profile settings.
+3. **Find Matches:** Click "Find My Match" to let the AI suggest the best opportunities for you.
+4. **Explore:** Use the map and filters to discover missions in your preferred sectors and locations.
+
+## Mobile Experience
+
+The application is fully responsive. On mobile devices:
+- The sidebar adjusts to a vertical layout.
+- Job details open in a full-screen overlay for better readability.
+- Interactive elements like the language switcher and filters are optimized for touch.
+
+---
+*Empowering growth and opportunity in Cambodia.*

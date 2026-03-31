@@ -15,6 +15,8 @@ export interface Job {
   };
   category: string;
   skills: string[];
+  type: 'Full Time' | 'Part Time' | 'Contract';
+  deadline: string;
 }
 
 export interface UserProfile {
