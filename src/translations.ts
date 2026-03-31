@@ -36,6 +36,9 @@ export const translations = {
     findMatch: 'Find My Match',
     opportunities: 'Opportunities',
     aiOptimized: 'AI Optimized',
+    list: 'List',
+    map: 'Map',
+    back: 'Back',
     skillsPlaceholder: 'React, TypeScript, Design...',
     bioPlaceholder: 'Tell us about your journey...',
     categories: {
@@ -84,6 +87,9 @@ export const translations = {
     findMatch: 'ស្វែងរកការងារសមស្រប',
     opportunities: 'ឱកាស',
     aiOptimized: 'បង្កើនប្រសិទ្ធភាពដោយ AI',
+    list: 'បញ្ជី',
+    map: 'ផែនទី',
+    back: 'ត្រឡប់ក្រោយ',
     skillsPlaceholder: 'React, TypeScript, Design...',
     bioPlaceholder: 'ប្រាប់យើងអំពីដំណើររបស់អ្នក...',
     categories: {

@@ -26,12 +26,16 @@ interface MapProps {
   center?: [number, number];
 }
 
-function ChangeView({ center }: { center: [number, number] }) {
+function ChangeView({ center, mobileOffset = false }: { center: [number, number], mobileOffset?: boolean }) {
   const map = useMap();
   useEffect(() => {
-    // Use panTo for a smoother transition that doesn't "snap" as hard
-    map.panTo(center, { animate: true, duration: 1 });
-  }, [center, map]);
+    // On mobile, the card covers the bottom half, so we offset the center
+    const targetCenter: [number, number] = mobileOffset && window.innerWidth < 1024
+      ? [center[0] + 0.005, center[1]] // Offset latitude slightly (panning UP so marker moves UP)
+      : center;
+    
+    map.panTo(targetCenter, { animate: true, duration: 1 });
+  }, [center, map, mobileOffset]);
   return null;
 }
 
@@ -44,8 +48,8 @@ const createCustomIcon = (isSelected: boolean) => {
         <div class="relative w-4 h-4 bg-blue-500 border-2 border-white rounded-full shadow-lg transition-transform ${isSelected ? 'scale-125' : ''}"></div>
       </div>
     `,
-    iconSize: [32, 32],
-    iconAnchor: [16, 16]
+    iconSize: [40, 40],
+    iconAnchor: [20, 20]
   });
 };
 
@@ -62,7 +66,7 @@ export default function Map({ jobs, selectedJobId, onSelectJob, center = [13.367
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
         url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
       />
-      <ChangeView center={center} />
+      <ChangeView center={center} mobileOffset={!!selectedJobId} />
       {jobs.map((job) => (
         <Marker 
           key={job.id} 
