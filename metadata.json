@@ -1,0 +1,7 @@
+{
+  "name": "ReGrow Opportunity Hub",
+  "description": "An AI-powered job matching platform with interactive map visualization to find the perfect role near you.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
