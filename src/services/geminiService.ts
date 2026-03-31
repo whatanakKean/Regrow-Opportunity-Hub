@@ -6,7 +6,9 @@ export interface Job {
   id: string;
   title: string;
   company: string;
+  companyOverview?: string;
   description: string;
+  requirements?: string[];
   salary: string;
   location: {
     lat: number;

@@ -5,7 +5,14 @@ export const MOCK_JOBS: Job[] = [
     id: "1",
     title: "Senior Frontend Developer",
     company: "Angkor Tech Solutions",
-    description: "Join our team in Siem Reap to build world-class tourism platforms.",
+    companyOverview: "Angkor Tech Solutions is a premier software development agency based in Siem Reap, specializing in building scalable web and mobile applications for the tourism and hospitality sectors across Southeast Asia.",
+    description: "Join our team in Siem Reap to build world-class tourism platforms. You will be responsible for architecting and developing the frontend of our flagship booking engine, working closely with designers and backend engineers to deliver a seamless user experience.",
+    requirements: [
+      "5+ years of professional experience with React and modern JavaScript (ES6+).",
+      "Deep understanding of state management (Redux, Zustand, or Context API).",
+      "Experience with responsive design and CSS frameworks like Tailwind CSS.",
+      "Strong problem-solving skills and ability to mentor junior developers."
+    ],
     salary: "$1,500 - $2,500",
     location: { lat: 13.3633, lng: 103.8564, address: "Siem Reap, Cambodia" },
     category: "Engineering",
@@ -17,7 +24,14 @@ export const MOCK_JOBS: Job[] = [
     id: "2",
     title: "Hospitality Manager",
     company: "Grand Heritage Hotel",
-    description: "Lead our guest services team in the heart of Siem Reap.",
+    companyOverview: "Grand Heritage Hotel is a 5-star luxury resort located just minutes away from the magnificent Angkor Wat. We pride ourselves on delivering exceptional service and unforgettable experiences to our guests.",
+    description: "Lead our guest services team in the heart of Siem Reap. You will oversee daily operations, manage staff schedules, ensure the highest standards of customer satisfaction, and handle VIP guest relations.",
+    requirements: [
+      "Bachelor's degree in Hospitality Management or related field.",
+      "Minimum 3 years of experience in a managerial role within a luxury hotel.",
+      "Excellent communication and interpersonal skills.",
+      "Fluency in English and Khmer; additional languages are a plus."
+    ],
     salary: "$1,200 - $1,800",
     location: { lat: 13.3671, lng: 103.8448, address: "Siem Reap, Cambodia" },
     category: "Hospitality",
@@ -29,7 +43,14 @@ export const MOCK_JOBS: Job[] = [
     id: "3",
     title: "Software Architect",
     company: "Phnom Penh Digital",
-    description: "Design scalable systems for the leading fintech in Cambodia.",
+    companyOverview: "Phnom Penh Digital is a fast-growing fintech startup revolutionizing digital payments and financial inclusion in Cambodia. We are backed by top regional investors and are scaling rapidly.",
+    description: "Design scalable systems for the leading fintech in Cambodia. You will define the technical vision, establish best practices, and lead the development of our core transaction processing engine.",
+    requirements: [
+      "8+ years of software engineering experience, with at least 2 years in an architectural role.",
+      "Expertise in designing distributed systems and microservices architecture.",
+      "Strong proficiency in Node.js, AWS, and database design (SQL and NoSQL).",
+      "Experience in the financial technology sector is highly preferred."
+    ],
     salary: "$3,000 - $4,500",
     location: { lat: 11.5564, lng: 104.9282, address: "Phnom Penh, Cambodia" },
     category: "Engineering",
@@ -41,7 +62,14 @@ export const MOCK_JOBS: Job[] = [
     id: "4",
     title: "Tour Operations Coordinator",
     company: "Siem Reap Adventures",
-    description: "Coordinate unique travel experiences around the Angkor temples.",
+    companyOverview: "Siem Reap Adventures is an award-winning eco-tourism company dedicated to providing authentic and sustainable travel experiences around the Angkor archaeological park and beyond.",
+    description: "Coordinate unique travel experiences around the Angkor temples. You will manage bookings, liaise with local guides and transport providers, and ensure all tours run smoothly and safely.",
+    requirements: [
+      "Previous experience in tour operations or travel agency work.",
+      "Strong organizational and multitasking abilities.",
+      "Excellent problem-solving skills under pressure.",
+      "Passion for sustainable tourism and local culture."
+    ],
     salary: "$800 - $1,200",
     location: { lat: 13.3500, lng: 103.8600, address: "Siem Reap, Cambodia" },
     category: "Tourism",
@@ -53,7 +81,14 @@ export const MOCK_JOBS: Job[] = [
     id: "5",
     title: "Digital Marketing Specialist",
     company: "Mekong Media",
-    description: "Drive growth for international brands in the Cambodian market.",
+    companyOverview: "Mekong Media is a dynamic digital marketing agency helping local and international brands establish a strong online presence in the Cambodian market through creative campaigns and data-driven strategies.",
+    description: "Drive growth for international brands in the Cambodian market. You will develop and execute comprehensive digital marketing campaigns, manage social media channels, and analyze performance metrics.",
+    requirements: [
+      "Proven experience in digital marketing, SEO, and social media management.",
+      "Proficiency with analytics tools (Google Analytics, Facebook Ads Manager).",
+      "Creative mindset with the ability to generate engaging content.",
+      "Strong analytical skills to track and report on campaign ROI."
+    ],
     salary: "$1,000 - $1,500",
     location: { lat: 11.5621, lng: 104.9151, address: "Phnom Penh, Cambodia" },
     category: "Marketing",
@@ -263,16 +298,24 @@ export const MOCK_JOBS: Job[] = [
     const company = companies[Math.floor(Math.random() * companies.length)] + " " + (i + 21);
     const types: ('Full Time' | 'Part Time' | 'Contract')[] = ['Full Time', 'Part Time', 'Contract'];
     const type = types[Math.floor(Math.random() * types.length)];
+    const skills = ["Khmer", "English", "Communication", "Teamwork"].slice(0, 2 + Math.floor(Math.random() * 3));
     
     return {
       id,
       title,
       company,
-      description: `Exciting opportunity for a ${title} in ${city}. Join our growing team!`,
+      companyOverview: `${company} is a leading organization in the ${category} sector, dedicated to excellence and innovation in ${city}. We offer a dynamic work environment and opportunities for professional growth.`,
+      description: `Exciting opportunity for a ${title} in ${city}. Join our growing team! You will be responsible for key deliverables in your domain, collaborating with cross-functional teams to achieve our strategic goals.`,
+      requirements: [
+        `Proven experience in ${category} or a related field.`,
+        `Strong proficiency in ${skills[0]} and ${skills[1] || 'relevant tools'}.`,
+        `Excellent communication and teamwork abilities.`,
+        `Ability to thrive in a fast-paced environment in ${city}.`
+      ],
       salary: `$${500 + Math.floor(Math.random() * 2500)} - $${1000 + Math.floor(Math.random() * 3500)}`,
       location: { lat, lng, address: `${city}, Cambodia` },
       category,
-      skills: ["Khmer", "English", "Communication", "Teamwork"].slice(0, 2 + Math.floor(Math.random() * 3)),
+      skills,
       type,
       deadline: `2026-0${4 + Math.floor(Math.random() * 5)}-${10 + Math.floor(Math.random() * 18)}`
     };
