@@ -116,7 +116,7 @@ export default function App() {
   }, [selectedJob, filteredJobs]);
 
   return (
-    <div className="flex flex-col lg:flex-row h-screen w-full overflow-hidden bg-slate-50 text-slate-900 relative">
+    <div className="flex flex-col lg:flex-row h-screen w-full overflow-hidden bg-slate-50 text-slate-800 relative">
       {/* Sidebar */}
       <div className={cn(
         "w-full lg:w-[420px] flex flex-col border-b lg:border-b-0 lg:border-r border-slate-200 bg-white/90 backdrop-blur-xl shadow-md transition-all duration-300 z-10",
@@ -128,11 +128,11 @@ export default function App() {
         )}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 lg:gap-3">
-              <div className="w-10 h-10 lg:w-12 lg:h-12 bg-slate-900 rounded-xl flex items-center justify-center shadow-sm">
+              <div className="w-10 h-10 lg:w-12 lg:h-12 bg-indigo-600 rounded-xl flex items-center justify-center shadow-sm">
                 <Briefcase className="text-white w-5 h-5 lg:w-6 lg:h-6" />
               </div>
               <div>
-                <h1 className="text-xl lg:text-2xl font-bold tracking-tight text-slate-900 leading-none">{t.appName}</h1>
+                <h1 className="text-xl lg:text-2xl font-bold tracking-tight text-slate-800 leading-none">{t.appName}</h1>
                 <p className="text-[9px] lg:text-[10px] font-mono text-slate-500 uppercase tracking-[0.2em] mt-1">{t.appSubtitle}</p>
               </div>
             </div>
@@ -144,14 +144,14 @@ export default function App() {
                   onClick={() => setShowProfile(true)}
                   className="relative group"
                 >
-                  <div className="absolute -inset-1 bg-slate-900 rounded-full blur opacity-10 group-hover:opacity-20 transition duration-1000 group-hover:duration-200"></div>
+                  <div className="absolute -inset-1 bg-indigo-600 rounded-full blur opacity-10 group-hover:opacity-20 transition duration-1000 group-hover:duration-200"></div>
                   <img src={user.photoURL || ''} alt={user.displayName || ''} className="relative rounded-full w-8 h-8 lg:w-10 lg:h-10 border border-slate-200" />
                 </motion.button>
               ) : (
                 <motion.button 
                   whileTap={{ scale: 0.95 }}
                   onClick={handleLogin}
-                  className="px-4 py-2 lg:px-5 lg:py-2.5 bg-slate-900 text-white rounded-lg text-xs lg:text-sm font-medium hover:bg-slate-800 transition-all shadow-sm active:scale-95"
+                  className="px-4 py-2 lg:px-5 lg:py-2.5 bg-indigo-600 text-white rounded-lg text-xs lg:text-sm font-medium hover:bg-indigo-700 transition-all shadow-sm active:scale-95"
                 >
                   {t.login}
                 </motion.button>
@@ -169,7 +169,7 @@ export default function App() {
                 <input 
                   type="text"
                   placeholder={t.searchPlaceholder}
-                  className="w-full pl-10 pr-3 py-2.5 lg:pl-12 lg:pr-4 lg:py-3.5 bg-white border border-slate-200 rounded-lg text-xs lg:text-sm focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-all placeholder:text-slate-400 text-slate-900"
+                  className="w-full pl-10 pr-3 py-2.5 lg:pl-12 lg:pr-4 lg:py-3.5 bg-white border border-slate-200 rounded-lg text-xs lg:text-sm focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600 transition-all placeholder:text-slate-400 text-slate-800"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -184,8 +184,8 @@ export default function App() {
                 className={cn(
                   "flex-1 flex items-center justify-center gap-1.5 lg:gap-2 px-3 py-2.5 lg:px-4 lg:py-3.5 rounded-lg text-xs lg:text-sm font-medium transition-all relative overflow-hidden group",
                   matchedJobIds.length > 0 
-                    ? "bg-slate-100 text-slate-900 border border-slate-200"
-                    : "bg-slate-900 text-white hover:bg-slate-800 shadow-sm"
+                    ? "bg-slate-100 text-slate-800 border border-slate-200"
+                    : "bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm"
                 )}
               >
                 {isMatching && (
@@ -204,7 +204,7 @@ export default function App() {
                 className={cn(
                   "p-2.5 lg:p-3.5 rounded-lg transition-all border",
                   showFilters 
-                    ? "bg-slate-900 text-white border-slate-900 shadow-sm" 
+                    ? "bg-indigo-600 text-white border-indigo-600 shadow-sm" 
                     : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
                 )}
               >
@@ -236,7 +236,7 @@ export default function App() {
                               className={cn(
                                 "px-3 py-1.5 rounded-md text-[10px] font-medium transition-all border",
                                 isSelected 
-                                  ? "bg-slate-900 text-white border-slate-900" 
+                                  ? "bg-indigo-600 text-white border-indigo-600" 
                                   : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
                               )}
                             >
@@ -256,11 +256,11 @@ export default function App() {
                         step="100"
                         value={filters.minSalary}
                         onChange={(e) => setFilters(prev => ({ ...prev, minSalary: parseInt(e.target.value) }))}
-                        className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900"
+                        className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
                       />
                       <div className="flex justify-between text-[10px] font-bold text-slate-500">
                         <span>$0</span>
-                        <span className="text-slate-900">${filters.minSalary}</span>
+                        <span className="text-indigo-600 font-bold">${filters.minSalary}</span>
                         <span>$5000+</span>
                       </div>
                     </div>
@@ -270,7 +270,7 @@ export default function App() {
                       <select 
                         value={filters.location}
                         onChange={(e) => setFilters(prev => ({ ...prev, location: e.target.value }))}
-                        className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-medium focus:ring-1 focus:ring-slate-900 focus:border-slate-900 outline-none"
+                        className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-medium focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600 outline-none"
                       >
                         <option value="">{language === 'en' ? 'All Locations' : 'គ្រប់ទីតាំង'}</option>
                         <option value="Phnom Penh">Phnom Penh</option>
@@ -353,12 +353,12 @@ export default function App() {
       </div>
 
       {/* Mobile Toggle */}
-      <div className="lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex bg-slate-900/90 text-white rounded-full p-1 shadow-lg border border-white/10 backdrop-blur-md">
+      <div className="lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex bg-indigo-900/90 text-white rounded-full p-1 shadow-lg border border-white/10 backdrop-blur-md">
         <button 
           onClick={() => setMobileView('list')}
           className={cn(
             "px-5 py-2 rounded-full text-xs font-bold transition-all flex items-center gap-2",
-            mobileView === 'list' ? "bg-slate-700 text-white shadow-sm" : "text-slate-400 hover:text-white"
+            mobileView === 'list' ? "bg-indigo-600/50 text-white shadow-sm" : "text-slate-400 hover:text-white"
           )}
         >
           <Briefcase className="w-4 h-4" />
@@ -368,7 +368,7 @@ export default function App() {
           onClick={() => setMobileView('map')}
           className={cn(
             "px-5 py-2 rounded-full text-xs font-bold transition-all flex items-center gap-2",
-            mobileView === 'map' ? "bg-slate-700 text-white shadow-sm" : "text-slate-400 hover:text-white"
+            mobileView === 'map' ? "bg-indigo-600/50 text-white shadow-sm" : "text-slate-400 hover:text-white"
           )}
         >
           <MapPin className="w-4 h-4" />
@@ -401,7 +401,7 @@ export default function App() {
                 onClick={() => setLanguage('en')}
                 className={cn(
                   "relative z-10 flex-1 py-1 text-[9px] font-bold transition-all duration-300 rounded-full uppercase tracking-tighter",
-                  language === 'en' ? "text-slate-900" : "text-slate-400 hover:text-slate-500"
+                  language === 'en' ? "text-indigo-600" : "text-slate-400 hover:text-slate-500"
                 )}
               >
                 {language === 'en' && (
@@ -418,7 +418,7 @@ export default function App() {
                 onClick={() => setLanguage('km')}
                 className={cn(
                   "relative z-10 flex-1 py-1 text-[9px] font-bold transition-all duration-300 rounded-full uppercase tracking-tighter",
-                  language === 'km' ? "text-slate-900" : "text-slate-400 hover:text-slate-500"
+                  language === 'km' ? "text-indigo-600" : "text-slate-400 hover:text-slate-500"
                 )}
               >
                 {language === 'km' && (
@@ -468,11 +468,11 @@ export default function App() {
               </button>
               
               <div className="flex items-center gap-3 lg:gap-4">
-                <div className="w-10 h-10 lg:w-12 lg:h-12 bg-slate-900 rounded-xl flex items-center justify-center shadow-sm shrink-0">
+                <div className="w-10 h-10 lg:w-12 lg:h-12 bg-indigo-600 rounded-xl flex items-center justify-center shadow-sm shrink-0">
                   <Briefcase className="w-5 h-5 lg:w-6 lg:h-6 text-white" />
                 </div>
                 <div className="pr-10 lg:pr-14">
-                  <h2 className="text-lg lg:text-xl font-bold text-slate-900 leading-tight tracking-tight transition-all">
+                  <h2 className="text-lg lg:text-xl font-bold text-slate-800 leading-tight tracking-tight transition-all">
                     {selectedJob.title}
                   </h2>
                   <p className="text-sm lg:text-base text-slate-600 font-medium mt-0.5">
@@ -510,7 +510,7 @@ export default function App() {
               {selectedJob.companyOverview && (
                 <section>
                   <div className="flex items-center gap-3 mb-3 lg:mb-4">
-                    <div className="w-1 h-3 lg:h-4 bg-slate-900 rounded-full" />
+                    <div className="w-1 h-3 lg:h-4 bg-indigo-600 rounded-full" />
                     <h3 className="text-[10px] lg:text-xs font-bold text-slate-400 uppercase tracking-[0.2em]">{t.companyOverview}</h3>
                   </div>
                   <p className="text-slate-600 leading-relaxed text-sm lg:text-base font-normal">{selectedJob.companyOverview}</p>
@@ -519,7 +519,7 @@ export default function App() {
 
               <section>
                 <div className="flex items-center gap-3 mb-3 lg:mb-4">
-                  <div className="w-1 h-3 lg:h-4 bg-slate-900 rounded-full" />
+                  <div className="w-1 h-3 lg:h-4 bg-indigo-600 rounded-full" />
                   <h3 className="text-[10px] lg:text-xs font-bold text-slate-400 uppercase tracking-[0.2em]">{t.theMission}</h3>
                 </div>
                 <p className="text-slate-600 leading-relaxed text-sm lg:text-base font-normal">{selectedJob.description}</p>
@@ -528,7 +528,7 @@ export default function App() {
               {selectedJob.requirements && selectedJob.requirements.length > 0 && (
                 <section>
                   <div className="flex items-center gap-3 mb-3 lg:mb-4">
-                    <div className="w-1 h-3 lg:h-4 bg-slate-900 rounded-full" />
+                    <div className="w-1 h-3 lg:h-4 bg-indigo-600 rounded-full" />
                     <h3 className="text-[10px] lg:text-xs font-bold text-slate-400 uppercase tracking-[0.2em]">{t.requirementsList}</h3>
                   </div>
                   <ul className="list-disc list-outside ml-4 space-y-2 text-slate-600 text-sm lg:text-base font-normal">
@@ -541,7 +541,7 @@ export default function App() {
 
               <section>
                 <div className="flex items-center gap-3 mb-3 lg:mb-4">
-                  <div className="w-1 h-3 lg:h-4 bg-slate-900 rounded-full" />
+                  <div className="w-1 h-3 lg:h-4 bg-indigo-600 rounded-full" />
                   <h3 className="text-[10px] lg:text-xs font-bold text-slate-400 uppercase tracking-[0.2em]">{t.requiredArsenal}</h3>
                 </div>
                 <div className="flex flex-wrap gap-2 lg:gap-2.5">
@@ -559,7 +559,7 @@ export default function App() {
             <div className="p-4 lg:p-8 pt-0 space-y-3">
               <motion.button 
                 whileTap={{ scale: 0.98 }}
-                className="w-full py-3.5 lg:py-4 bg-slate-900 text-white rounded-xl font-medium text-base lg:text-lg hover:bg-slate-800 transition-all shadow-sm active:scale-[0.98] flex items-center justify-center gap-3">
+                className="w-full py-3.5 lg:py-4 bg-indigo-600 text-white rounded-xl font-medium text-base lg:text-lg hover:bg-indigo-700 transition-all shadow-sm active:scale-[0.98] flex items-center justify-center gap-3">
                 {t.initiateApplication}
                 <ChevronRight className="w-5 h-5 lg:w-6 lg:h-6" />
               </motion.button>
@@ -597,7 +597,7 @@ export default function App() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setShowProfile(false)}
-              className="absolute inset-0 bg-slate-900/40 backdrop-blur-md"
+              className="absolute inset-0 bg-slate-800/40 backdrop-blur-md"
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 40 }}
@@ -608,7 +608,7 @@ export default function App() {
               <div className="p-6 lg:p-10">
                 <div className="flex justify-between items-center mb-8 lg:mb-10">
                   <div>
-                    <h2 className="text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight">{t.yourIdentity}</h2>
+                    <h2 className="text-2xl lg:text-3xl font-bold text-slate-800 tracking-tight">{t.yourIdentity}</h2>
                     <p className="text-slate-500 text-xs lg:text-sm mt-1 font-mono uppercase tracking-widest">{t.profileConfig}</p>
                   </div>
                   <button onClick={() => setShowProfile(false)} className="p-2.5 lg:p-3 bg-slate-100 hover:bg-slate-200 rounded-xl transition-all border border-slate-200">
@@ -622,7 +622,7 @@ export default function App() {
                     <input 
                       type="text"
                       placeholder={t.skillsPlaceholder}
-                      className="w-full px-4 py-3 lg:px-6 lg:py-4 bg-white border border-slate-200 rounded-lg focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-all text-slate-900 placeholder:text-slate-400 text-sm lg:text-base"
+                      className="w-full px-4 py-3 lg:px-6 lg:py-4 bg-white border border-slate-200 rounded-lg focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600 transition-all text-slate-800 placeholder:text-slate-400 text-sm lg:text-base"
                       value={userProfile.skills.join(', ')}
                       onChange={(e) => setUserProfile(prev => ({ ...prev, skills: e.target.value.split(',').map(s => s.trim()) }))}
                     />
@@ -632,7 +632,7 @@ export default function App() {
                     <textarea 
                       rows={4}
                       placeholder={t.bioPlaceholder}
-                      className="w-full px-4 py-3 lg:px-6 lg:py-4 bg-white border border-slate-200 rounded-lg focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-all text-slate-900 placeholder:text-slate-400 resize-none text-sm lg:text-base"
+                      className="w-full px-4 py-3 lg:px-6 lg:py-4 bg-white border border-slate-200 rounded-lg focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600 transition-all text-slate-800 placeholder:text-slate-400 resize-none text-sm lg:text-base"
                       value={userProfile.bio}
                       onChange={(e) => setUserProfile(prev => ({ ...prev, bio: e.target.value }))}
                     />
@@ -641,7 +641,7 @@ export default function App() {
                     <label className="text-[10px] lg:text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">{t.targetCompensation}</label>
                     <input 
                       type="number"
-                      className="w-full px-4 py-3 lg:px-6 lg:py-4 bg-white border border-slate-200 rounded-lg focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-all text-slate-900 text-sm lg:text-base"
+                      className="w-full px-4 py-3 lg:px-6 lg:py-4 bg-white border border-slate-200 rounded-lg focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600 transition-all text-slate-800 text-sm lg:text-base"
                       value={userProfile.preferences.minSalary}
                       onChange={(e) => setUserProfile(prev => ({ ...prev, preferences: { ...prev.preferences, minSalary: parseInt(e.target.value) } }))}
                     />
@@ -653,7 +653,7 @@ export default function App() {
                     setShowProfile(false);
                     handleMatch();
                   }}
-                  className="w-full mt-8 lg:mt-12 py-4 lg:py-5 bg-slate-900 text-white rounded-xl font-medium text-base lg:text-lg hover:bg-slate-800 transition-all shadow-sm active:scale-[0.98]"
+                  className="w-full mt-8 lg:mt-12 py-4 lg:py-5 bg-indigo-600 text-white rounded-xl font-medium text-base lg:text-lg hover:bg-indigo-700 transition-all shadow-sm active:scale-[0.98]"
                 >
                   {t.syncOptimize}
                 </button>

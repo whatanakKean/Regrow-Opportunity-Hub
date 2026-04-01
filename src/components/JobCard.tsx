@@ -27,7 +27,7 @@ export default function JobCard({ job, isSelected, onClick, matchRank, t }: JobC
       )}
     >
       {matchRank !== undefined && matchRank < 5 && (
-        <div className="absolute top-0 right-0 px-2 lg:px-3 py-1 bg-slate-900 text-[9px] lg:text-[10px] font-bold text-white rounded-bl-xl uppercase tracking-widest flex items-center gap-1 shadow-sm">
+        <div className="absolute top-0 right-0 px-2 lg:px-3 py-1 bg-indigo-600 text-[9px] lg:text-[10px] font-bold text-white rounded-bl-xl uppercase tracking-widest flex items-center gap-1 shadow-sm">
           <Sparkles className="w-2.5 h-2.5 lg:w-3 lg:h-3" />
           {t.matchScore} #{matchRank + 1}
         </div>
@@ -37,7 +37,7 @@ export default function JobCard({ job, isSelected, onClick, matchRank, t }: JobC
         <div className="space-y-0.5 lg:space-y-1">
           <h3 className={cn(
             "font-bold text-base lg:text-lg leading-tight transition-colors",
-            isSelected ? "text-slate-900" : "text-slate-800 group-hover:text-slate-900"
+            isSelected ? "text-indigo-600" : "text-slate-800 group-hover:text-indigo-600"
           )}>
             {job.title}
           </h3>
@@ -76,7 +76,7 @@ export default function JobCard({ job, isSelected, onClick, matchRank, t }: JobC
       {isSelected && (
         <motion.div 
           layoutId="active-indicator"
-          className="absolute left-0 top-0 bottom-0 w-1 bg-slate-900"
+          className="absolute left-0 top-0 bottom-0 w-1 bg-indigo-600"
         />
       )}
     </motion.div>
