@@ -21,6 +21,66 @@ ReGrow is a modern, AI-powered job matching platform designed specifically for t
 - **AI:** Google Gemini API (@google/genai)
 - **Backend:** Firebase (Authentication & Firestore)
 
+## Local Setup
+
+Follow these steps to run the project on your local machine:
+
+### 1. Prerequisites
+
+- **Node.js:** Ensure you have Node.js installed (v18 or higher recommended).
+- **npm:** npm comes bundled with Node.js.
+
+### 2. Installation
+
+Clone the repository and install the dependencies:
+
+```bash
+# Clone the repository (if applicable)
+# git clone <repository-url>
+# cd <project-directory>
+
+# Install dependencies
+npm install
+```
+
+### 3. Environment Configuration
+
+Create a `.env` file in the root directory and add your Gemini API key:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+*Note: You can get a free Gemini API key from [Google AI Studio](https://aistudio.google.com/app/apikey).*
+
+### 4. Firebase Configuration
+
+The project uses Firebase for authentication and database. The configuration is stored in `firebase-applet-config.json`. If you are setting up your own Firebase project:
+
+1. Create a project in the [Firebase Console](https://console.firebase.google.com/).
+2. Enable **Authentication** (Google Provider) and **Firestore**.
+3. Register a Web App and copy the configuration into `firebase-applet-config.json`.
+
+### 5. Running the Project
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+The application will be available at `http://localhost:3000`.
+
+### 6. Building for Production
+
+To create a production-ready build:
+
+```bash
+npm run build
+```
+
+The output will be in the `dist/` directory.
+
 ## Getting Started
 
 1. **Login:** Use your Google account to sign in.
